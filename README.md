@@ -147,7 +147,7 @@ audit data.
 
 ## Repositories
 
-- Website: <https://github.com/SealForgeProject/site>
+- Website: <https://github.com/SealForgeProject/sealforge-site>
 - Application: <https://github.com/SealForgeProject/sealforge>
 
 ## Profiles
