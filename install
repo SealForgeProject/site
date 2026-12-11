@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Stable SealForge installer entry point.
+# Fetch the latest stable release's bootstrap, then run it with the caller's
+# arguments. The bootstrap verifies the signed release manifest; this wrapper
+# never selects a prerelease and never executes the moving main branch.
+set -Eeuo pipefail
+IFS=$'\n\t'
+
+readonly BOOTSTRAP_URL="https://github.com/SealForgeProject/sealforge/releases/latest/download/bootstrap.sh"
+
+fail() { printf 'SealForge install: ERROR: %s\n' "$*" >&2; exit 1; }
+command -v curl >/dev/null 2>&1 || fail "curl is required."
+
+bootstrap="$(mktemp)"
+trap 'rm -f -- "$bootstrap"' EXIT
+curl -fsSL --retry 3 "$BOOTSTRAP_URL" -o "$bootstrap" \
+    || fail "Could not download the latest stable SealForge bootstrap."
+
+bash "$bootstrap" "$@"

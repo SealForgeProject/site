@@ -1,0 +1,45 @@
+{
+  "artwork": "Approved SealForge single emblem; Manrope 600 wordmark and Inter body",
+  "languages": [
+    "en",
+    "tr"
+  ],
+  "files": {
+    "sealforge-corporate-identity.zip": {
+      "bytes": 3914467,
+      "files": 119,
+      "sha256": "50a7690b7731eb04c0229a881594694b700c5280202ff3f5e1db27a3d74b769f"
+    },
+    "sealforge-stationery.zip": {
+      "bytes": 2738329,
+      "files": 74,
+      "sha256": "052ab8a1b0e7f5e19cb379b84e2cf578774e40a57e3cc262ca8107f6dd1c72ce"
+    },
+    "sealforge-digital-kit.zip": {
+      "bytes": 466966,
+      "files": 25,
+      "sha256": "a1b74565cf3446e9f25c4072ed8b01db2c7fd3c7080d0afaa240c87115e87e62"
+    },
+    "sealforge-brand-kit.zip": {
+      "bytes": 2170986,
+      "files": 76,
+      "sha256": "93cae6805f936d56bd51ad9f63e5d843080fc8f57fe61d8e59efcb76fb1ee07b"
+    },
+    "sealforge-brand-guidelines.pdf": {
+      "bytes": 527503,
+      "sha256": "215f83a6e331253f97eed8bf9b3fbcebb79602f92f0c164ac7c8562f6bc8c1ee"
+    },
+    "sealforge-letterhead.pdf": {
+      "bytes": 81341,
+      "sha256": "59b166da7322506e8398b7db6f7320dbbae1912b7475ebfb58a186970643002e"
+    },
+    "sealforge-brand-guidelines-tr.pdf": {
+      "bytes": 555590,
+      "sha256": "3557d6c9b7fc21f4633996ab8bbc69f4c6ac2a8d15ac4300c088900ab98825b7"
+    },
+    "sealforge-letterhead-tr.pdf": {
+      "bytes": 80166,
+      "sha256": "31f8584ce11e14cfd8eb019a5177702c383ff15fad8e3f832d8ef671b44e6b86"
+    }
+  }
+}
