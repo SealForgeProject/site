@@ -1,5 +1,9 @@
 # SealForge website
 
+[![CI](https://github.com/SealForgeProject/sealforge-site/actions/workflows/ci.yml/badge.svg)](https://github.com/SealForgeProject/sealforge-site/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/website-getsealforge.com-2f6f4f)](https://getsealforge.com)
+[![License](https://img.shields.io/badge/license-Apache%202.0-2f6f4f)](LICENSE)
+
 The product website is plain HTML, CSS and small preference scripts. There is no
 framework, build step, backend, analytics or package dependency in the published
 site. All five pages have complete English and Turkish copies.
