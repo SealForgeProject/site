@@ -1,6 +1,6 @@
 # SealForge website
 
-[![CI](https://github.com/SealForgeProject/sealforge-site/actions/workflows/ci.yml/badge.svg)](https://github.com/SealForgeProject/sealforge-site/actions/workflows/ci.yml)
+[![CI](https://github.com/SealForgeProject/site/actions/workflows/ci.yml/badge.svg)](https://github.com/SealForgeProject/site/actions/workflows/ci.yml)
 [![Website](https://img.shields.io/badge/website-getsealforge.com-2f6f4f)](https://getsealforge.com)
 [![License](https://img.shields.io/badge/license-Apache%202.0-2f6f4f)](LICENSE)
 
@@ -151,7 +151,7 @@ audit data.
 
 ## Repositories
 
-- Website: <https://github.com/SealForgeProject/sealforge-site>
+- Website: <https://github.com/SealForgeProject/site>
 - Application: <https://github.com/SealForgeProject/sealforge>
 
 ## Profiles
