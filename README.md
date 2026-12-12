@@ -28,7 +28,7 @@ verifies the signed release manifest before opening the TUI. Keep the command
 short and stable:
 
 ```bash
-curl -fsSL https://getsealforge.com/install | sudo bash
+sudo bash -c "$(curl -fsSL https://getsealforge.com/install)"
 ```
 
 The primary navigation has four destinations, ordered for normal users first.

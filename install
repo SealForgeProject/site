@@ -11,6 +11,12 @@ readonly BOOTSTRAP_URL="https://github.com/SealForgeProject/sealforge/releases/l
 fail() { printf 'SealForge install: ERROR: %s\n' "$*" >&2; exit 1; }
 command -v curl >/dev/null 2>&1 || fail "curl is required."
 
+# Ubuntu's sudo+pipe combination leaves whiptail without a usable terminal
+# stdin. Refuse the broken form and point at the equivalent pipe-free command.
+if [[ ! -t 0 && -n "${SUDO_USER:-}" ]]; then
+    fail "Do not pipe this installer into sudo. Run: sudo bash -c \"\$(curl -fsSL https://getsealforge.com/install)\""
+fi
+
 bootstrap="$(mktemp)"
 trap 'rm -f -- "$bootstrap"' EXIT
 curl -fsSL --retry 3 "$BOOTSTRAP_URL" -o "$bootstrap" \
