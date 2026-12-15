@@ -178,8 +178,10 @@ serves the site.
 
 ## Publication
 
-GitHub Pages publishes `main`. The root `.nojekyll` marker keeps publication purely
-static, without generating a default theme stylesheet or processing the HTML.
+GitHub Pages deploys through GitHub Actions. The `CI` workflow runs the browser
+tests on every push and pull request. Pushes to `main` upload the repository
+root as the Pages artifact and deploy only after the `site tests` job succeeds.
+GitHub Pages serves the uploaded artifact directly without processing the HTML.
 Push only the intended website changes, verify the
 remote commit, require a successful Pages deployment for that exact SHA, then
 compare public HTML/assets/downloads with committed bytes and run the HTTPS
