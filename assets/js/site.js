@@ -27,4 +27,55 @@
     menus.forEach(menu => { if (menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
     if (navToggle.checked) { navToggle.checked = false; navToggle.focus(); }
   });
+  /* Progressive copy support for every code block; no-JavaScript pages keep the plain code. */
+  const labels = root.lang.startsWith('tr')
+    ? { copy: 'Kopyala', copied: 'Kopyalandı', failed: 'Kopyalanamadı', aria: 'Kodu kopyala' }
+    : { copy: 'Copy', copied: 'Copied', failed: 'Copy failed', aria: 'Copy code' };
+  const writeClipboard = async text => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.top = '-1000px';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand('copy');
+    field.remove();
+    if (!copied) throw new Error('Copy failed');
+  };
+  document.querySelectorAll('pre > code').forEach(code => {
+    const pre = code.parentElement;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block';
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy-code';
+    button.textContent = labels.copy;
+    button.setAttribute('aria-label', labels.aria);
+    button.setAttribute('aria-live', 'polite');
+    let resetTimer;
+    button.addEventListener('click', async () => {
+      clearTimeout(resetTimer);
+      try {
+        await writeClipboard(code.textContent);
+        button.textContent = labels.copied;
+        button.dataset.copied = 'true';
+      } catch {
+        button.textContent = labels.failed;
+        button.dataset.copied = 'false';
+      }
+      resetTimer = setTimeout(() => {
+        button.textContent = labels.copy;
+        delete button.dataset.copied;
+      }, 2000);
+    });
+    wrapper.appendChild(button);
+  });
 })();
