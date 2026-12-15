@@ -62,8 +62,8 @@ python -c 'import sys; from pathlib import Path; sys.path.insert(0, "tools/brand
 ```
 
 Run this from the brand tooling checkout. Missing translations stop generation.
-Keep commands, API fields and `{{tokens}}` unchanged. Both supplied font files
-contain Turkish glyphs.
+Keep commands, API fields and `{{tokens}}` unchanged. All three supplied font
+families contain Turkish glyphs.
 
 ## Source accuracy and access
 
@@ -84,11 +84,12 @@ application or access a database, signing token or worker.
 
 ## Identity assets
 
-`assets/brand/` contains exports from the brand source tooling in
-`tools/branding/cove.py`. Seal + Forge explains the name.
-Manrope 600 carries brand/display text; Inter carries
-body copy. Logo lettering is outlined. Do not independently redraw, recolor or
-regenerate the website copies.
+`assets/brand/` contains the approved SealForge Rev. 12 identity exports.
+Seal + Forge explains the name. Manrope 600 carries brand/display text, Inter
+carries body copy, and IBM Plex Mono carries code, hashes and step numbers.
+Logo lettering is outlined. Do not independently redraw, recolor or regenerate
+the website copies. The retired Rev. 11 icon alias is not part of the current
+set; the signature preview keeps its URL and uses the Rev. 12 logo and style.
 
 `assets/downloads/sealforge-downloads.json` is the current download catalogue.
 The artwork, complete corporate set, stationery and digital ZIPs, brand-guide PDF
@@ -101,6 +102,10 @@ social image and email signature. Logos/icons are shared across languages.
 Keep their manifests, font notices and required font files. Current icon/social
 aliases under `assets/img/` are also retained. Website cleanup does not authorize
 editing the product repository or regenerating its corporate documents.
+
+Download archives and PDFs in `assets/downloads/` are built from the approved
+Rev. 12 package. `sealforge-downloads.json` records their current sizes and
+SHA-256 values; the retired Rev. 11 `icon-16.svg` alias is removed.
 
 ## Local checks
 

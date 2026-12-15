@@ -68,12 +68,826 @@
   },
   "master": "raw/master.svg",
   "head": "raw/head.svg",
-  "note": "One compact SealForge seal-head emblem. Petrol/mint for the emblem; copper remains a separate layout accent, never warning/error. No full-animal or signing-prop variant.",
+  "note": "One compact SealForge seal-head emblem. Petrol/mint for the emblem; copper remains a separate layout accent, never warning/error. No full-animal or signing-prop variant. Rev. 12: copper is allowed ONLY for structural eyebrows, hairline dividers (<= 2 px) and step numbers; never for links, inside the emblem, or as a status colour.",
   "identity": "SealForge",
   "approvalRound": 11,
   "typography": {
     "brandFamily": "Manrope",
     "brandWeight": 600,
-    "bodyFamily": "Inter"
+    "bodyFamily": "Inter",
+    "monoFamily": "IBM Plex Mono",
+    "monoWeights": [
+      400,
+      500
+    ],
+    "monoLicense": "SIL OFL 1.1 - corporate/fonts/OFL-IBMPlexMono.txt"
+  },
+  "revision": "Rev. 12",
+  "colors": {
+    "light": {
+      "background": {
+        "hex": "#f7f8f5",
+        "rgb": [
+          247,
+          248,
+          245
+        ],
+        "cmyk_fogra39_coated": [
+          4,
+          2,
+          4,
+          0
+        ],
+        "cmyk_fogra29_uncoated": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 7541 C (dE2000 6.2)",
+          "uncoated": "PANTONE 7541 U (dE2000 5.5)",
+          "recommended": false,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "surface": {
+        "hex": "#ffffff",
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "cmyk_fogra39_coated": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cmyk_fogra29_uncoated": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 663 C (dE2000 7.0)",
+          "uncoated": "PANTONE 649 U (dE2000 6.4)",
+          "recommended": false,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "ink": {
+        "hex": "#203033",
+        "rgb": [
+          32,
+          48,
+          51
+        ],
+        "cmyk_fogra39_coated": [
+          81,
+          57,
+          55,
+          66
+        ],
+        "cmyk_fogra29_uncoated": [
+          84,
+          47,
+          51,
+          73
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 5463 C (dE2000 5.0)",
+          "uncoated": "PANTONE 5463 U (dE2000 10.3)",
+          "recommended": false,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "muted": {
+        "hex": "#56666a",
+        "rgb": [
+          86,
+          102,
+          106
+        ],
+        "cmyk_fogra39_coated": [
+          62,
+          42,
+          42,
+          35
+        ],
+        "cmyk_fogra29_uncoated": [
+          63,
+          38,
+          37,
+          35
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 431 C (dE2000 3.9)",
+          "uncoated": "PANTONE 5467 U (dE2000 3.5)",
+          "recommended": true,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "primary": {
+        "hex": "#316b73",
+        "rgb": [
+          49,
+          107,
+          115
+        ],
+        "cmyk_fogra39_coated": [
+          75,
+          31,
+          37,
+          35
+        ],
+        "cmyk_fogra29_uncoated": [
+          81,
+          24,
+          35,
+          35
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 3155 C (dE2000 5.0)",
+          "uncoated": "PANTONE 3155 U (dE2000 2.7)",
+          "recommended": true,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "hover": {
+        "hex": "#28626a",
+        "rgb": [
+          40,
+          98,
+          106
+        ],
+        "cmyk_fogra39_coated": [
+          77,
+          33,
+          39,
+          40
+        ],
+        "cmyk_fogra29_uncoated": [
+          84,
+          24,
+          35,
+          42
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 5473 C (dE2000 2.4)",
+          "uncoated": "PANTONE 323 U (dE2000 1.9)",
+          "recommended": true,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "copper": {
+        "hex": "#9f542e",
+        "rgb": [
+          159,
+          84,
+          46
+        ],
+        "cmyk_fogra39_coated": [
+          19,
+          66,
+          80,
+          31
+        ],
+        "cmyk_fogra29_uncoated": [
+          10,
+          71,
+          96,
+          27
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 7586 C (dE2000 0.9)",
+          "uncoated": "PANTONE 1535 U (dE2000 5.7)",
+          "recommended": true,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "line": {
+        "hex": "#d8e1de",
+        "rgb": [
+          216,
+          225,
+          222
+        ],
+        "cmyk_fogra39_coated": [
+          18,
+          7,
+          13,
+          0
+        ],
+        "cmyk_fogra29_uncoated": [
+          13,
+          4,
+          9,
+          4
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 7541 C (dE2000 2.2)",
+          "uncoated": "PANTONE 7541 U (dE2000 3.1)",
+          "recommended": false,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "soft": {
+        "hex": "#ebf2ef",
+        "rgb": [
+          235,
+          242,
+          239
+        ],
+        "cmyk_fogra39_coated": [
+          9,
+          2,
+          7,
+          0
+        ],
+        "cmyk_fogra29_uncoated": [
+          7,
+          1,
+          5,
+          1
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 7541 C (dE2000 4.2)",
+          "uncoated": "PANTONE 7541 U (dE2000 3.9)",
+          "recommended": false,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "onPrimary": {
+        "hex": "#ffffff",
+        "rgb": [
+          255,
+          255,
+          255
+        ],
+        "cmyk_fogra39_coated": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "cmyk_fogra29_uncoated": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 663 C (dE2000 7.0)",
+          "uncoated": "PANTONE 649 U (dE2000 6.4)",
+          "recommended": false,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "inputBorder": {
+        "hex": "#7a8a8c",
+        "rgb": [
+          122,
+          138,
+          140
+        ],
+        "cmyk_fogra39_coated": [
+          51,
+          32,
+          34,
+          19
+        ],
+        "cmyk_fogra29_uncoated": [
+          47,
+          25,
+          27,
+          23
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 430 C (dE2000 4.0)",
+          "uncoated": "PANTONE 444 U (dE2000 3.7)",
+          "recommended": true,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "semantic.success": {
+        "hex": "#236a45",
+        "rgb": [
+          35,
+          106,
+          69
+        ],
+        "cmyk_fogra39_coated": [
+          79,
+          24,
+          76,
+          37
+        ],
+        "cmyk_fogra29_uncoated": [
+          83,
+          16,
+          90,
+          35
+        ]
+      },
+      "semantic.error": {
+        "hex": "#a42c37",
+        "rgb": [
+          164,
+          44,
+          55
+        ],
+        "cmyk_fogra39_coated": [
+          11,
+          89,
+          63,
+          31
+        ],
+        "cmyk_fogra29_uncoated": [
+          8,
+          100,
+          76,
+          27
+        ]
+      },
+      "semantic.warning": {
+        "hex": "#865111",
+        "rgb": [
+          134,
+          81,
+          17
+        ],
+        "cmyk_fogra39_coated": [
+          16,
+          56,
+          93,
+          48
+        ],
+        "cmyk_fogra29_uncoated": [
+          9,
+          58,
+          100,
+          41
+        ]
+      },
+      "semantic.info": {
+        "hex": "#2b638a",
+        "rgb": [
+          43,
+          99,
+          138
+        ],
+        "cmyk_fogra39_coated": [
+          80,
+          44,
+          17,
+          27
+        ],
+        "cmyk_fogra29_uncoated": [
+          89,
+          46,
+          13,
+          24
+        ]
+      }
+    },
+    "dark": {
+      "background": {
+        "hex": "#151b1d",
+        "rgb": [
+          21,
+          27,
+          29
+        ],
+        "cmyk_fogra39_coated": [
+          82,
+          67,
+          61,
+          79
+        ],
+        "cmyk_fogra29_uncoated": [
+          83,
+          59,
+          54,
+          85
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 419 C (dE2000 3.9)",
+          "uncoated": "PANTONE NEUTRAL BLACK U (dE2000 16.3)",
+          "recommended": false,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "surface": {
+        "hex": "#1c2426",
+        "rgb": [
+          28,
+          36,
+          38
+        ],
+        "cmyk_fogra39_coated": [
+          80,
+          63,
+          59,
+          74
+        ],
+        "cmyk_fogra29_uncoated": [
+          82,
+          56,
+          53,
+          80
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 426 C (dE2000 3.3)",
+          "uncoated": "PANTONE 5463 U (dE2000 13.8)",
+          "recommended": false,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "ink": {
+        "hex": "#eef5f3",
+        "rgb": [
+          238,
+          245,
+          243
+        ],
+        "cmyk_fogra39_coated": [
+          8,
+          1,
+          5,
+          0
+        ],
+        "cmyk_fogra29_uncoated": [
+          6,
+          1,
+          4,
+          1
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 7541 C (dE2000 4.5)",
+          "uncoated": "PANTONE 7541 U (dE2000 4.1)",
+          "recommended": false,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "muted": {
+        "hex": "#a7bcbb",
+        "rgb": [
+          167,
+          188,
+          187
+        ],
+        "cmyk_fogra39_coated": [
+          37,
+          16,
+          24,
+          5
+        ],
+        "cmyk_fogra29_uncoated": [
+          31,
+          10,
+          17,
+          10
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 5517 C (dE2000 2.7)",
+          "uncoated": "PANTONE 5517 U (dE2000 1.6)",
+          "recommended": true,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "primary": {
+        "hex": "#87c2c6",
+        "rgb": [
+          135,
+          194,
+          198
+        ],
+        "cmyk_fogra39_coated": [
+          50,
+          6,
+          23,
+          1
+        ],
+        "cmyk_fogra29_uncoated": [
+          47,
+          3,
+          19,
+          3
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 630 C (dE2000 4.6)",
+          "uncoated": "PANTONE 629 U (dE2000 5.1)",
+          "recommended": true,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "hover": {
+        "hex": "#a6d5d6",
+        "rgb": [
+          166,
+          213,
+          214
+        ],
+        "cmyk_fogra39_coated": [
+          39,
+          2,
+          18,
+          0
+        ],
+        "cmyk_fogra29_uncoated": [
+          35,
+          1,
+          15,
+          1
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 317 C (dE2000 3.6)",
+          "uncoated": "PANTONE 7464 U (dE2000 2.5)",
+          "recommended": true,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "copper": {
+        "hex": "#e5ad7d",
+        "rgb": [
+          229,
+          173,
+          125
+        ],
+        "cmyk_fogra39_coated": [
+          8,
+          36,
+          53,
+          2
+        ],
+        "cmyk_fogra29_uncoated": [
+          4,
+          32,
+          51,
+          4
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 721 C (dE2000 2.8)",
+          "uncoated": "PANTONE 721 U (dE2000 2.6)",
+          "recommended": true,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "line": {
+        "hex": "#33454a",
+        "rgb": [
+          51,
+          69,
+          74
+        ],
+        "cmyk_fogra39_coated": [
+          75,
+          50,
+          49,
+          53
+        ],
+        "cmyk_fogra29_uncoated": [
+          78,
+          44,
+          42,
+          58
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 432 C (dE2000 4.5)",
+          "uncoated": "PANTONE 5463 U (dE2000 3.9)",
+          "recommended": true,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "soft": {
+        "hex": "#243033",
+        "rgb": [
+          36,
+          48,
+          51
+        ],
+        "cmyk_fogra39_coated": [
+          79,
+          58,
+          55,
+          66
+        ],
+        "cmyk_fogra29_uncoated": [
+          82,
+          51,
+          50,
+          73
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 426 C (dE2000 4.9)",
+          "uncoated": "PANTONE 5463 U (dE2000 10.0)",
+          "recommended": false,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "onPrimary": {
+        "hex": "#151b1d",
+        "rgb": [
+          21,
+          27,
+          29
+        ],
+        "cmyk_fogra39_coated": [
+          82,
+          67,
+          61,
+          79
+        ],
+        "cmyk_fogra29_uncoated": [
+          83,
+          59,
+          54,
+          85
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 419 C (dE2000 3.9)",
+          "uncoated": "PANTONE NEUTRAL BLACK U (dE2000 16.3)",
+          "recommended": false,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "inputBorder": {
+        "hex": "#7e8f94",
+        "rgb": [
+          126,
+          143,
+          148
+        ],
+        "cmyk_fogra39_coated": [
+          50,
+          30,
+          31,
+          17
+        ],
+        "cmyk_fogra29_uncoated": [
+          46,
+          24,
+          24,
+          21
+        ],
+        "pantone_reference": {
+          "coated": "PANTONE 430 C (dE2000 3.9)",
+          "uncoated": "PANTONE 5497 U (dE2000 3.6)",
+          "recommended": true,
+          "note": "Screen-swatch reference only - verify with a physical Pantone Formula Guide before ordering."
+        }
+      },
+      "semantic.success": {
+        "hex": "#91d2aa",
+        "rgb": [
+          145,
+          210,
+          170
+        ],
+        "cmyk_fogra39_coated": [
+          47,
+          0,
+          43,
+          0
+        ],
+        "cmyk_fogra29_uncoated": [
+          44,
+          0,
+          39,
+          0
+        ]
+      },
+      "semantic.error": {
+        "hex": "#f29ca5",
+        "rgb": [
+          242,
+          156,
+          165
+        ],
+        "cmyk_fogra39_coated": [
+          1,
+          49,
+          24,
+          0
+        ],
+        "cmyk_fogra29_uncoated": [
+          1,
+          48,
+          21,
+          0
+        ]
+      },
+      "semantic.warning": {
+        "hex": "#e2bc74",
+        "rgb": [
+          226,
+          188,
+          116
+        ],
+        "cmyk_fogra39_coated": [
+          9,
+          25,
+          60,
+          5
+        ],
+        "cmyk_fogra29_uncoated": [
+          6,
+          20,
+          58,
+          6
+        ]
+      },
+      "semantic.info": {
+        "hex": "#9dc6e3",
+        "rgb": [
+          157,
+          198,
+          227
+        ],
+        "cmyk_fogra39_coated": [
+          42,
+          12,
+          5,
+          0
+        ],
+        "cmyk_fogra29_uncoated": [
+          39,
+          9,
+          2,
+          2
+        ]
+      }
+    }
+  },
+  "print": {
+    "profiles": {
+      "fogra39_coated": {
+        "file": "ISOcoated_v2_eci.icc",
+        "name": "ISO Coated v2 (ECI) - FOGRA39",
+        "sha256": "128dc02f7246cc3807af0323695379f64151a8f27a587736acc59f8b6ce894b8"
+      },
+      "fogra29_uncoated": {
+        "file": "PSO_Uncoated_ISO12647_eci.icc",
+        "name": "PSO Uncoated ISO12647 (ECI) - FOGRA29",
+        "sha256": "e170a59fbf26e7845c62b07e95901b1ef3335a664c03e7ef48ddb84fa08337be"
+      }
+    },
+    "method": "sRGB -> CMYK, relative colorimetric + black-point compensation (littleCMS). Starting values - not a proof.",
+    "text_policy": "Text under 9 pt prints in K only (body black = K100/K90); never 4-colour builds under 9 pt.",
+    "max_tac_percent": {
+      "coated": 300,
+      "uncoated": 280
+    }
+  },
+  "rules": {
+    "copper": {
+      "allowed": [
+        "structural eyebrow / top label",
+        "hairline dividers (<= 2 px)",
+        "step numbers"
+      ],
+      "forbidden": [
+        "links",
+        "inside the emblem",
+        "status colours (success/error/warning/info)",
+        "body text",
+        "fills"
+      ],
+      "per_view_limit": "One copper role per view; the hairline may repeat as a divider.",
+      "min_contrast_text": "4.5:1 against page background AND surface (see contrast.json)"
+    },
+    "eyebrow": "Muted by default; copper permitted as a structural top label. Primary at most once per page.",
+    "step_number": "IBM Plex Mono Medium, copper, always paired with a hairline.",
+    "role_badge": {
+      "light": {
+        "fill": "#ffffff",
+        "text": "#203033",
+        "border": "#9f542e",
+        "border_width_px": 1,
+        "radius_px": 4,
+        "font": "IBM Plex Mono Medium 11/16, +0.04em, uppercase",
+        "alt_neutral": {
+          "fill": "#ebf2ef",
+          "text": "#56666a",
+          "border": "#d8e1de"
+        }
+      },
+      "dark": {
+        "fill": "#243033",
+        "text": "#eef5f3",
+        "border": "#e5ad7d",
+        "border_width_px": 1,
+        "radius_px": 4,
+        "font": "IBM Plex Mono Medium 11/16, +0.04em, uppercase",
+        "alt_neutral": {
+          "fill": "#243033",
+          "text": "#a7bcbb",
+          "border": "#33454a"
+        }
+      }
+    },
+    "retired": "Pink/error-tinted 'Admin' chip (#f29ca5 family) - reserved for the error status only."
   }
 }

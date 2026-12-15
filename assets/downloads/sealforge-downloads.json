@@ -1,45 +1,45 @@
 {
-  "artwork": "Approved SealForge single emblem; Manrope 600 wordmark and Inter body",
+  "artwork": "Approved SealForge single emblem; Manrope 600 wordmark, Inter body and IBM Plex Mono code",
   "languages": [
     "en",
     "tr"
   ],
   "files": {
     "sealforge-corporate-identity.zip": {
-      "bytes": 3914467,
-      "files": 119,
-      "sha256": "50a7690b7731eb04c0229a881594694b700c5280202ff3f5e1db27a3d74b769f"
+      "bytes": 49758393,
+      "files": 161,
+      "sha256": "b9c7c26e42e5fa3e4f6aef9cc0d832ab3d00f63830fe131e2ba7faab44e0bc6f"
     },
     "sealforge-stationery.zip": {
-      "bytes": 2738329,
-      "files": 74,
-      "sha256": "052ab8a1b0e7f5e19cb379b84e2cf578774e40a57e3cc262ca8107f6dd1c72ce"
+      "bytes": 7533254,
+      "files": 94,
+      "sha256": "44d03b97ca15bbd356229e060bc1d493494e924be724e58bfe97cf9a030fa90e"
     },
     "sealforge-digital-kit.zip": {
-      "bytes": 466966,
-      "files": 25,
-      "sha256": "a1b74565cf3446e9f25c4072ed8b01db2c7fd3c7080d0afaa240c87115e87e62"
+      "bytes": 16797831,
+      "files": 47,
+      "sha256": "b44626e38fcfaf2463777fdc6113fb77927ef4077b1bf4f041e5e7732b3f139b"
     },
     "sealforge-brand-kit.zip": {
-      "bytes": 2170986,
-      "files": 76,
-      "sha256": "93cae6805f936d56bd51ad9f63e5d843080fc8f57fe61d8e59efcb76fb1ee07b"
+      "bytes": 1590753,
+      "files": 85,
+      "sha256": "010e5811dcce0ae3b63a7e1b81ba0fdf675e8442ee81e8969696ab7c45ebb3c3"
     },
     "sealforge-brand-guidelines.pdf": {
-      "bytes": 527503,
-      "sha256": "215f83a6e331253f97eed8bf9b3fbcebb79602f92f0c164ac7c8562f6bc8c1ee"
-    },
-    "sealforge-letterhead.pdf": {
-      "bytes": 81341,
-      "sha256": "59b166da7322506e8398b7db6f7320dbbae1912b7475ebfb58a186970643002e"
+      "bytes": 12687352,
+      "sha256": "f129fd7092bc5179705fe8ca6cb2123bf652641ed5bc7691e709e78018f534d5"
     },
     "sealforge-brand-guidelines-tr.pdf": {
-      "bytes": 555590,
-      "sha256": "3557d6c9b7fc21f4633996ab8bbc69f4c6ac2a8d15ac4300c088900ab98825b7"
+      "bytes": 12653241,
+      "sha256": "65a1d88dfe8f5edb3dbb8c2a19d696e295eab6148d8d4e0e6f6cd1186cf2f892"
+    },
+    "sealforge-letterhead.pdf": {
+      "bytes": 25318,
+      "sha256": "39953923ec87c7a770d3e5a8b412ae52aecad07f119091f8bbaefda87db76cd8"
     },
     "sealforge-letterhead-tr.pdf": {
-      "bytes": 80166,
-      "sha256": "31f8584ce11e14cfd8eb019a5177702c383ff15fad8e3f832d8ef671b44e6b86"
+      "bytes": 24193,
+      "sha256": "09af5e3770ca65329ee47fda1f8790eccae64acd4e592d74d7bd8a1f9feb61ae"
     }
   }
 }
