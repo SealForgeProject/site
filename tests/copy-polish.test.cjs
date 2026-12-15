@@ -42,6 +42,14 @@ const menus = {
           check(`${language}/brand: three social profile files`, await page.locator('#social .profile-card').count() === 3 && await page.locator('#social img').count() === 3);
           check(`${language}/brand: social profiles linked`, await page.locator('#social a[rel~="me"]').count() === 3);
         }
+        if (file === 'usage.html' || file === 'development.html') {
+          const blocks = await page.evaluate(() => ({
+            code: document.querySelectorAll('pre > code').length,
+            wrappers: document.querySelectorAll('.code-block').length,
+            buttons: document.querySelectorAll('.code-block .copy-code').length,
+          }));
+          check(`${language}/${file}: every code block has a copy control`, blocks.code > 0 && blocks.wrappers === blocks.code && blocks.buttons === blocks.code);
+        }
         if (file === 'development.html') {
           check(`${language}/development: GitHub organisation linked`, await page.locator('main a[href="https://github.com/SealForgeProject"]').count() === 1);
         }
@@ -60,7 +68,22 @@ const menus = {
       }
       await context.close();
     }
+    const copyContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    try {
+      for (const [language, prefix, copyLabel, copiedLabel] of [['en', '', 'Copy', 'Copied'], ['tr', 'tr/', 'Kopyala', 'Kopyalandı']]) {
+        const page = await copyContext.newPage();
+        await page.goto(`${base}${prefix}usage.html?lang=${language}`, { waitUntil: 'networkidle' });
+        await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => { window.__copiedText = text; } } }));
+        const button = page.locator('#install .copy-code').first();
+        check(`${language}/usage: install copy label`, (await button.innerText()).trim() === copyLabel);
+        await button.click();
+        const copied = await page.evaluate(() => window.__copiedText);
+        check(`${language}/usage: install command copied exactly`, copied === 'sudo bash -c "$(curl -fsSL https://getsealforge.com/install)"');
+        check(`${language}/usage: copy feedback`, (await button.innerText()).trim() === copiedLabel);
+        await page.close();
+      }
+    } finally { await copyContext.close(); }
     assert.deepEqual(failures, []);
-    console.log('Structure, wording, menu, status-group, quick-start and footer checks passed.');
+    console.log('Structure, wording, menu, status-group, quick-start, copy-control and footer checks passed.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
