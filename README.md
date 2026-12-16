@@ -77,10 +77,11 @@ The product source carries Apache-2.0. Source links are published on the
 development page when they are available; the website and its issue tracker are
 separate from source access.
 
-The homepage screenshots use compiled components from the same feature commit
-with fictional in-memory data; see `assets/screenshots/README.md`. They do not
-demonstrate real signing or hardware. Website browser checks do not start the
-application or access a database, signing token or worker.
+The homepage screenshots use compiled components from the current Rev. 12
+application with fictional in-memory data in light and dark themes; see
+`assets/screenshots/README.md`. They do not demonstrate real signing or
+hardware. Website browser checks do not start the application or access a
+database, signing token or worker.
 
 ## Identity assets
 

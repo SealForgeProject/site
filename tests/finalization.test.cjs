@@ -24,17 +24,29 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:4173/').replace(/\/?$/, 
           const images = page.locator('#screenshots img');
           await images.evaluateAll(items => items.forEach(i => { i.loading = 'eager'; }));
           if (await images.count() === 2) await page.waitForFunction(() => [...document.querySelectorAll('#screenshots img')].every(i => i.complete));
-          check(`${language}/index: two app screenshots have descriptive alt text`, await images.count() === 2 && (await images.evaluateAll(items => items.every(i => i.complete && i.naturalWidth > 0 && i.alt.length > 15))));
-          check(`${language}/index: screenshots open at full size`, await page.locator('#screenshots a').evaluateAll(items => items.length === 2 && items.every(a => a.href === a.querySelector('img')?.src)));
+          check(`${language}/index: four app screenshots have descriptive alt text`, await images.count() === 4 && (await images.evaluateAll(items => items.every(i => i.complete && i.naturalWidth > 0 && i.alt.length > 15))));
+          check(`${language}/index: screenshots open at full size`, await page.locator('#screenshots a').evaluateAll(items => items.length === 4 && items.every(a => a.href === a.querySelector('img')?.src)));
           const screenshots = page.locator('#screenshots');
           check(`${language}/index: example data is identified`, await screenshots.count() === 1 && /example data|örnek veri/i.test(await screenshots.innerText()));
         }
         if (file === 'details.html') {
           const tops = await page.locator('#security .guide-grid > * > :is(h2,h3)').evaluateAll(headings => headings.map(h => h.getBoundingClientRect().top));
           check(`${language}/details: security headings are aligned`, tops.length === 2 && Math.abs(tops[0] - tops[1]) <= 1);
+          const securityShots = page.locator('#security .doc-shots img');
+          await securityShots.evaluateAll(items => items.forEach(i => { i.loading = 'eager'; }));
+          const securityCount = await securityShots.count();
+          if (securityCount) await page.waitForFunction(() => [...document.querySelectorAll('#security .doc-shots img')].every(i => i.complete));
+          check(`${language}/details: security screenshots load`, securityCount === 2 && (await securityShots.evaluateAll(items => items.every(i => i.complete && i.naturalWidth > 0 && i.alt.length > 15))));
+          check(`${language}/details: security screenshots open at full size`, await page.locator('#security .doc-shots a').evaluateAll(items => items.length === 2 && items.every(a => a.href === a.querySelector('img')?.src)));
         }
         if (file === 'usage.html') {
           check(`${language}/usage: current Sign button label`, (await page.locator('#sign strong').allTextContents()).includes('Sign'));
+          const adminShots = page.locator('#admin .doc-shots img');
+          await adminShots.evaluateAll(items => items.forEach(i => { i.loading = 'eager'; }));
+          const adminCount = await adminShots.count();
+          if (adminCount) await page.waitForFunction(() => [...document.querySelectorAll('#admin .doc-shots img')].every(i => i.complete));
+          check(`${language}/usage: contextual screenshots load`, adminCount === 6 && (await adminShots.evaluateAll(items => items.every(i => i.complete && i.naturalWidth > 0 && i.alt.length > 15))));
+          check(`${language}/usage: contextual screenshots open at full size`, await page.locator('#admin .doc-shots a').evaluateAll(items => items.length === 6 && items.every(a => a.href === a.querySelector('img')?.src)));
         }
         await page.close();
       }
