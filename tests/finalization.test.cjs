@@ -21,32 +21,45 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:4173/').replace(/\/?$/, 
         if (file === 'index.html') {
           const tops = await page.locator('#start .guide-grid > * > h2').evaluateAll(headings => headings.map(h => h.getBoundingClientRect().top));
           check(`${language}/index: start headings are aligned`, tops.length === 2 && Math.abs(tops[0] - tops[1]) <= 1);
-          const images = page.locator('#screenshots img');
-          await images.evaluateAll(items => items.forEach(i => { i.loading = 'eager'; }));
-          if (await images.count() === 2) await page.waitForFunction(() => [...document.querySelectorAll('#screenshots img')].every(i => i.complete));
-          check(`${language}/index: four app screenshots have descriptive alt text`, await images.count() === 4 && (await images.evaluateAll(items => items.every(i => i.complete && i.naturalWidth > 0 && i.alt.length > 15))));
-          check(`${language}/index: screenshots open at full size`, await page.locator('#screenshots a').evaluateAll(items => items.length === 4 && items.every(a => a.href === a.querySelector('img')?.src)));
+          const rowsAligned = await page.locator('#screenshots .feature-row').evaluateAll(rows => rows.every(row => {
+            const copy = row.querySelector('.feature-copy').getBoundingClientRect();
+            const shot = row.querySelector('.feature-shot').getBoundingClientRect();
+            return row.classList.contains('feature-row--reverse') ? shot.left < copy.left : copy.left < shot.left;
+          }));
+          check(`${language}/index: screenshot rows alternate text and image sides`, await page.locator('#screenshots .feature-row').count() === 2 && rowsAligned);
+          await page.locator('#screenshots .feature-shot img').evaluateAll(items => items.forEach(i => { i.loading = 'eager'; }));
+          const visibleShots = page.locator('#screenshots .feature-shot img:visible');
+          await page.waitForFunction(() => [...document.querySelectorAll('#screenshots .feature-shot img')].filter(i => i.getClientRects().length).every(i => i.complete && i.naturalWidth > 0));
+          check(`${language}/index: two theme-matched screenshots have descriptive alt text`, await visibleShots.count() === 2 && (await visibleShots.evaluateAll(items => items.every(i => i.complete && i.naturalWidth > 0 && i.alt.length > 15 && i.src.includes('-dark.webp')))));
+          check(`${language}/index: visible screenshots open at full size`, await page.locator('#screenshots .feature-shot a:visible').evaluateAll(items => items.length === 2 && items.every(a => a.href === a.querySelector('img')?.src)));
+          await page.locator('#theme-toggle').click();
+          await page.waitForFunction(() => document.documentElement.dataset.theme === 'light' && [...document.querySelectorAll('#screenshots .feature-shot img')].filter(i => i.getClientRects().length).every(i => i.complete && i.naturalWidth > 0));
+          check(`${language}/index: screenshots follow the selected light theme`, await page.locator('#screenshots .feature-shot img:visible').evaluateAll(items => items.length === 2 && items.every(i => i.src.includes('-light.webp'))));
+          await page.locator('#theme-toggle').click();
           const screenshots = page.locator('#screenshots');
           check(`${language}/index: example data is identified`, await screenshots.count() === 1 && /example data|örnek veri/i.test(await screenshots.innerText()));
         }
         if (file === 'details.html') {
           const tops = await page.locator('#security .guide-grid > * > :is(h2,h3)').evaluateAll(headings => headings.map(h => h.getBoundingClientRect().top));
           check(`${language}/details: security headings are aligned`, tops.length === 2 && Math.abs(tops[0] - tops[1]) <= 1);
-          const securityShots = page.locator('#security .doc-shots img');
-          await securityShots.evaluateAll(items => items.forEach(i => { i.loading = 'eager'; }));
-          const securityCount = await securityShots.count();
-          if (securityCount) await page.waitForFunction(() => [...document.querySelectorAll('#security .doc-shots img')].every(i => i.complete));
-          check(`${language}/details: security screenshots load`, securityCount === 2 && (await securityShots.evaluateAll(items => items.every(i => i.complete && i.naturalWidth > 0 && i.alt.length > 15))));
-          check(`${language}/details: security screenshots open at full size`, await page.locator('#security .doc-shots a').evaluateAll(items => items.length === 2 && items.every(a => a.href === a.querySelector('img')?.src)));
         }
         if (file === 'usage.html') {
           check(`${language}/usage: current Sign button label`, (await page.locator('#sign strong').allTextContents()).includes('Sign'));
-          const adminShots = page.locator('#admin .doc-shots img');
-          await adminShots.evaluateAll(items => items.forEach(i => { i.loading = 'eager'; }));
-          const adminCount = await adminShots.count();
-          if (adminCount) await page.waitForFunction(() => [...document.querySelectorAll('#admin .doc-shots img')].every(i => i.complete));
-          check(`${language}/usage: contextual screenshots load`, adminCount === 6 && (await adminShots.evaluateAll(items => items.every(i => i.complete && i.naturalWidth > 0 && i.alt.length > 15))));
-          check(`${language}/usage: contextual screenshots open at full size`, await page.locator('#admin .doc-shots a').evaluateAll(items => items.length === 6 && items.every(a => a.href === a.querySelector('img')?.src)));
+          const usageRowsAligned = await page.locator('#admin .feature-row').evaluateAll(rows => rows.every(row => {
+            const copy = row.querySelector('.feature-copy').getBoundingClientRect();
+            const shot = row.querySelector('.feature-shot').getBoundingClientRect();
+            return row.classList.contains('feature-row--reverse') ? shot.left < copy.left : copy.left < shot.left;
+          }));
+          check(`${language}/usage: contextual rows alternate text and image sides`, await page.locator('#admin .feature-row').count() === 4 && usageRowsAligned);
+          await page.locator('#admin .feature-shot img').evaluateAll(items => items.forEach(i => { i.loading = 'eager'; }));
+          const adminShots = page.locator('#admin .feature-shot img:visible');
+          await page.waitForFunction(() => [...document.querySelectorAll('#admin .feature-shot img')].filter(i => i.getClientRects().length).every(i => i.complete && i.naturalWidth > 0));
+          check(`${language}/usage: four theme-matched screenshots load`, await adminShots.count() === 4 && (await adminShots.evaluateAll(items => items.every(i => i.complete && i.naturalWidth > 0 && i.alt.length > 15 && i.src.includes('-dark.webp')))));
+          check(`${language}/usage: visible screenshots open at full size`, await page.locator('#admin .feature-shot a:visible').evaluateAll(items => items.length === 4 && items.every(a => a.href === a.querySelector('img')?.src)));
+          await page.locator('#theme-toggle').click();
+          await page.waitForFunction(() => document.documentElement.dataset.theme === 'light' && [...document.querySelectorAll('#admin .feature-shot img')].filter(i => i.getClientRects().length).every(i => i.complete && i.naturalWidth > 0));
+          check(`${language}/usage: screenshots follow the selected light theme`, await page.locator('#admin .feature-shot img:visible').evaluateAll(items => items.length === 4 && items.every(i => i.src.includes('-light.webp'))));
+          await page.locator('#theme-toggle').click();
         }
         await page.close();
       }
