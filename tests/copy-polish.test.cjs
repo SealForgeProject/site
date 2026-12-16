@@ -25,7 +25,7 @@ const menus = {
         check(`${language}/${file}: menu starts with user destinations`, JSON.stringify(await page.locator('.nav a').allTextContents()) === JSON.stringify(menus[language]));
         if (file === 'index.html') {
           const text = await page.locator('#screenshots').innerText();
-          check(`${language}/index: concise sample-data note`, /example data|örnek veri/i.test(text) && !/English-language interface|İngilizce arayüz|full size|tam boyut/i.test(text));
+          check(`${language}/index: screenshot section has no explanatory note`, !/example data|örnek veri|selected theme|seçtiğiniz temaya|full size|tam boyut/i.test(text));
           check(`${language}/index: quick start present`, await page.locator('#quickstart .flow li').count() === 3);
         }
         if (file === 'details.html') {
@@ -70,16 +70,16 @@ const menus = {
     }
     const copyContext = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     try {
-      for (const [language, prefix, copyLabel, copiedLabel] of [['en', '', 'Copy', 'Copied'], ['tr', 'tr/', 'Kopyala', 'Kopyalandı']]) {
+      for (const [language, prefix, copyAria, copiedLabel] of [['en', '', 'Copy code', 'Copied'], ['tr', 'tr/', 'Kodu kopyala', 'Kopyalandı']]) {
         const page = await copyContext.newPage();
         await page.goto(`${base}${prefix}usage.html?lang=${language}`, { waitUntil: 'networkidle' });
         await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => { window.__copiedText = text; } } }));
         const button = page.locator('#install .copy-code').first();
-        check(`${language}/usage: install copy label`, (await button.innerText()).trim() === copyLabel);
+        check(`${language}/usage: icon-only copy control`, (await button.textContent()).trim() === '' && await button.locator('svg').count() === 1 && await button.getAttribute('aria-label') === copyAria);
         await button.click();
         const copied = await page.evaluate(() => window.__copiedText);
         check(`${language}/usage: install command copied exactly`, copied === 'sudo bash -c "$(curl -fsSL https://getsealforge.com/install)"');
-        check(`${language}/usage: copy feedback`, (await button.innerText()).trim() === copiedLabel);
+        check(`${language}/usage: copy feedback`, await button.getAttribute('data-copied') === 'true' && (await button.locator('.sr-only').textContent()) === copiedLabel);
         await page.close();
       }
     } finally { await copyContext.close(); }
