@@ -82,15 +82,14 @@
   /* Screenshot lightbox opens in place; links keep working without JavaScript. */
   const shotLinks = [...document.querySelectorAll('.feature-shot a')];
   if (shotLinks.length && typeof HTMLDialogElement === 'function' && 'showModal' in HTMLDialogElement.prototype) {
-    let dialog, dialogImage, dialogCaption, closeButton, lastTrigger;
+    let dialog, dialogImage, closeButton, lastTrigger;
     const ensureDialog = () => {
       if (dialog) return;
       dialog = document.createElement('dialog');
       dialog.className = 'lightbox';
-      dialog.innerHTML = '<figure class="lightbox__figure"><button type="button" class="lightbox__close" aria-label=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><img alt=""><figcaption></figcaption></figure>';
+      dialog.innerHTML = '<button type="button" class="lightbox__close" aria-label=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><img alt="">';
       closeButton = dialog.querySelector('.lightbox__close');
       dialogImage = dialog.querySelector('img');
-      dialogCaption = dialog.querySelector('figcaption');
       closeButton.setAttribute('aria-label', labels.close);
       closeButton.addEventListener('click', () => dialog.close());
       dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
@@ -110,8 +109,6 @@
         const caption = image.alt || '';
         dialogImage.src = link.getAttribute('href');
         dialogImage.alt = '';
-        dialogCaption.textContent = caption;
-        dialogCaption.hidden = !caption;
         dialog.setAttribute('aria-label', caption || labels.screenshot);
         lastTrigger = link;
         document.body.style.overflow = 'hidden';

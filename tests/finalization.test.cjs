@@ -38,7 +38,8 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:4173/').replace(/\/?$/, 
           await page.waitForFunction(() => { const d = document.querySelector('dialog.lightbox'); const i = d?.querySelector('img'); return d?.open && i?.complete && i.naturalWidth > 0; });
           const dialog = page.locator('dialog.lightbox');
           check(`${language}/index: screenshot opens in-page lightbox`, await dialog.evaluate(d => d.open) && page.url() === beforeUrl);
-          check(`${language}/index: lightbox shows caption and closes`, (await dialog.locator('figcaption').textContent()).trim().length > 15 && await dialog.locator('img').evaluate(i => i.getAttribute('src').includes('.webp')));
+          check(`${language}/index: lightbox image centered directly on backdrop`, await dialog.locator('img').evaluate(img => { const r = img.getBoundingClientRect(); return Math.abs((r.left + r.right) / 2 - innerWidth / 2) < 2 && Math.abs((r.top + r.bottom) / 2 - innerHeight / 2) < 2 && !document.querySelector('.lightbox__figure, dialog.lightbox figcaption'); }));
+          check(`${language}/index: lightbox keeps accessible label`, ((await dialog.getAttribute('aria-label')) || '').trim().length > 15 && await dialog.locator('img').evaluate(i => i.getAttribute('src').includes('.webp')));
           await dialog.locator('.lightbox__close').click();
           check(`${language}/index: lightbox close button closes without navigation`, !(await dialog.evaluate(d => d.open)) && page.url() === beforeUrl);
           await page.locator('#screenshots .feature-shot a:visible').first().click();
