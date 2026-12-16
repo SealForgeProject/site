@@ -29,8 +29,8 @@
   });
   /* Progressive copy support for every code block; no-JavaScript pages keep the plain code. */
   const labels = root.lang.startsWith('tr')
-    ? { copy: 'Kopyala', copied: 'Kopyalandı', failed: 'Kopyalanamadı', aria: 'Kodu kopyala' }
-    : { copy: 'Copy', copied: 'Copied', failed: 'Copy failed', aria: 'Copy code' };
+    ? { copied: 'Kopyalandı', failed: 'Kopyalanamadı', aria: 'Kodu kopyala', close: 'Kapat', screenshot: 'Ekran görüntüsü' }
+    : { copied: 'Copied', failed: 'Copy failed', aria: 'Copy code', close: 'Close', screenshot: 'Screenshot' };
   const writeClipboard = async text => {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       await navigator.clipboard.writeText(text);
@@ -57,25 +57,67 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy-code';
-    button.textContent = labels.copy;
     button.setAttribute('aria-label', labels.aria);
-    button.setAttribute('aria-live', 'polite');
+    button.title = labels.aria;
+    button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg><span class="sr-only" aria-live="polite"></span>';
+    const status = button.querySelector('.sr-only');
     let resetTimer;
     button.addEventListener('click', async () => {
       clearTimeout(resetTimer);
       try {
         await writeClipboard(code.textContent);
-        button.textContent = labels.copied;
+        status.textContent = labels.copied;
         button.dataset.copied = 'true';
       } catch {
-        button.textContent = labels.failed;
+        status.textContent = labels.failed;
         button.dataset.copied = 'false';
       }
       resetTimer = setTimeout(() => {
-        button.textContent = labels.copy;
+        status.textContent = '';
         delete button.dataset.copied;
       }, 2000);
     });
     wrapper.appendChild(button);
   });
+  /* Screenshot lightbox opens in place; links keep working without JavaScript. */
+  const shotLinks = [...document.querySelectorAll('.feature-shot a')];
+  if (shotLinks.length && typeof HTMLDialogElement === 'function' && 'showModal' in HTMLDialogElement.prototype) {
+    let dialog, dialogImage, dialogCaption, closeButton, lastTrigger;
+    const ensureDialog = () => {
+      if (dialog) return;
+      dialog = document.createElement('dialog');
+      dialog.className = 'lightbox';
+      dialog.innerHTML = '<figure class="lightbox__figure"><button type="button" class="lightbox__close" aria-label=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><img alt=""><figcaption></figcaption></figure>';
+      closeButton = dialog.querySelector('.lightbox__close');
+      dialogImage = dialog.querySelector('img');
+      dialogCaption = dialog.querySelector('figcaption');
+      closeButton.setAttribute('aria-label', labels.close);
+      closeButton.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', () => {
+        document.body.style.overflow = '';
+        lastTrigger?.focus();
+      });
+      document.body.appendChild(dialog);
+    };
+    shotLinks.forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const image = link.querySelector('img');
+        if (!image) return;
+        event.preventDefault();
+        ensureDialog();
+        const caption = image.alt || '';
+        dialogImage.src = link.getAttribute('href');
+        dialogImage.alt = '';
+        dialogCaption.textContent = caption;
+        dialogCaption.hidden = !caption;
+        dialog.setAttribute('aria-label', caption || labels.screenshot);
+        lastTrigger = link;
+        document.body.style.overflow = 'hidden';
+        dialog.showModal();
+        closeButton.focus();
+      });
+    });
+  }
 })();
