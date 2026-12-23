@@ -59,15 +59,19 @@
 </div>
 <div class="install-guide">
 <h3>Install the local tool</h3>
-<p>Set <code>$NuGetConfig</code> to the path of the approved NuGet configuration file that points to the trusted package source before running the example. The example creates a manifest only when none exists, keeps other tools in an existing manifest, and installs SealForge CLI 1.1.0 only when <code>SealForge.Cli</code> is not registered. When it is registered, the example runs <code>dotnet tool restore --configfile "$NuGetConfig"</code>.</p>
-<pre tabindex="0" aria-label="Install or restore SealForge CLI 1.1.0 with the approved NuGet configuration"><code>$NuGetConfig = "C:\path\to\approved-NuGet.config"
-if (-not (Test-Path '.config/dotnet-tools.json') -and -not (Test-Path 'dotnet-tools.json')) {
+<p>Before running the example, define <code>$NuGetConfig = "C:\path\to\approved-NuGet.config"</code> with the path to the approved NuGet configuration file that points to the trusted package source. The example creates a manifest only when none exists, keeps other tools in an existing manifest, and installs SealForge CLI 1.1.0 only when <code>SealForge.Cli</code> is not registered. When it is registered, the example runs <code>dotnet tool restore --configfile "$NuGetConfig"</code>.</p>
+<pre tabindex="0" aria-label="Install or restore SealForge CLI 1.1.0 with the approved NuGet configuration"><code>if (-not (Test-Path '.config/dotnet-tools.json') -and -not (Test-Path 'dotnet-tools.json')) {
   dotnet new tool-manifest --output .config
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
-if (-not (dotnet tool list --local | Select-String -Quiet '^\s*sealforge\.cli\s+')) {
+$tools = dotnet tool list --local
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+if (-not ($tools | Select-String -Quiet '^\s*sealforge\.cli\s+')) {
   dotnet tool install SealForge.Cli --local --version 1.1.0 --configfile "$NuGetConfig"
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 } else {
   dotnet tool restore --configfile "$NuGetConfig"
+  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }</code></pre>
 <p>Do not replace an existing manifest or install a floating version. Use the approved NuGet configuration file that points to the trusted package source.</p>
 </div>
