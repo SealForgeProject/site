@@ -16,6 +16,10 @@ const pages = fs.readdirSync(repo).filter(file => file.endsWith('.html')).sort()
     const image = dialog?.querySelector('img');
     return dialog?.open && image?.complete && image.naturalWidth > 0;
   });
+  const waitForLightboxClose = page => page.waitForFunction(() => {
+    const dialog = document.querySelector('dialog.lightbox');
+    return !dialog?.open && document.body.style.overflow === '' && document.activeElement?.matches('.feature-shot a');
+  });
   try {
     for (const language of ['en', 'tr']) {
       const prefix = language === 'tr' ? 'tr/' : '';
@@ -42,6 +46,7 @@ const pages = fs.readdirSync(repo).filter(file => file.endsWith('.html')).sort()
         check(`${language}/${file}: focus moves into the lightbox`, await dialog.evaluate(item => item.contains(document.activeElement)));
         check(`${language}/${file}: background scroll is locked`, await page.evaluate(() => document.body.style.overflow === 'hidden'));
         await dialog.locator('.lightbox__close').click();
+        await waitForLightboxClose(page);
         check(`${language}/${file}: lightbox closes without navigating`, !(await dialog.evaluate(item => item.open)) && page.url() === beforeUrl);
         check(`${language}/${file}: focus returns to the screenshot link`, await page.evaluate(() => document.activeElement?.matches('.feature-shot a')));
         check(`${language}/${file}: background scroll is restored`, await page.evaluate(() => document.body.style.overflow === ''));
@@ -49,6 +54,7 @@ const pages = fs.readdirSync(repo).filter(file => file.endsWith('.html')).sort()
         await page.locator('.feature-shot a:visible').first().click();
         await waitForLightbox(page);
         await page.keyboard.press('Escape');
+        await waitForLightboxClose(page);
         check(`${language}/${file}: lightbox closes with Escape`, !(await dialog.evaluate(item => item.open)) && page.url() === beforeUrl);
 
         await page.locator('#theme-toggle').click();
@@ -62,6 +68,7 @@ const pages = fs.readdirSync(repo).filter(file => file.endsWith('.html')).sort()
         await waitForLightbox(page);
         check(`${language}/${file}: lightbox opens the selected theme image`, await page.locator('dialog.lightbox img').evaluate(image => image.src.includes('-light.webp')));
         await page.keyboard.press('Escape');
+        await waitForLightboxClose(page);
         check(`${language}/${file}: Escape closes the light-theme lightbox`, !(await dialog.evaluate(item => item.open)));
         await page.locator('#theme-toggle').click();
         await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark' && [...document.querySelectorAll('.feature-shot img')]
