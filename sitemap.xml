@@ -70,4 +70,18 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://getsealforge.com/tr/brand.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getsealforge.com/brand.html"/>
   </url>
+  <url>
+    <loc>https://getsealforge.com/integrations.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getsealforge.com/integrations.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://getsealforge.com/tr/integrations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getsealforge.com/integrations.html"/>
+  </url>
+  <url>
+    <loc>https://getsealforge.com/tr/integrations.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getsealforge.com/integrations.html"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://getsealforge.com/tr/integrations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getsealforge.com/integrations.html"/>
+  </url>
 </urlset>

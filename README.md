@@ -6,7 +6,7 @@
 
 The product website is plain HTML, CSS and small preference scripts. There is no
 framework, build step, backend, analytics or package dependency in the published
-site. All five pages have complete English and Turkish copies.
+site. All six pages have complete English and Turkish copies.
 
 ## Pages
 
@@ -17,8 +17,9 @@ own folders. Turkish is under `tr/`.
 - `details.html` — architecture, security boundaries, API integration and deployment.
 - `development.html` — source access, licensing, building and contribution.
 - `usage.html` — first use, administration, signing jobs and troubleshooting.
+- `integrations.html` — moving an existing build signing step to the SealForge CLI, profile and CI setup, MSBuild migration and CLI troubleshooting.
 - `brand.html` — the approved identity and its current downloads.
-- `tr/` — the generated Turkish copies of all five pages.
+- `tr/` — the Turkish copies of all six pages.
 
 `install` is the stable installer entry point. It is a plain shell wrapper, not
 an HTML page: it downloads the latest stable release's `bootstrap.sh` from
@@ -31,7 +32,7 @@ short and stable:
 sudo bash -c "$(curl -fsSL https://getsealforge.com/install)"
 ```
 
-The primary navigation has four destinations, ordered for normal users first.
+The primary navigation has five destinations, ordered for normal users first.
 The brand kit and the GitHub organisation remain in the footer. Every page
 shares the same local fonts, theme control and responsive stylesheet. Content
 and navigation work without JavaScript. With storage blocked, the theme control
@@ -63,7 +64,10 @@ python -c 'import sys; from pathlib import Path; sys.path.insert(0, "tools/brand
 
 Run this from the brand tooling checkout. Missing translations stop generation.
 Keep commands, API fields and `{{tokens}}` unchanged. All three supplied font
-families contain Turkish glyphs.
+families contain Turkish glyphs. `tr/integrations.html` currently carries a
+direct Turkish equivalent; add the integrations page and menu entries to the
+brand catalog before the next full Turkish regeneration so generation does not
+overwrite it.
 
 ## Source accuracy and access
 
@@ -122,16 +126,16 @@ CHROMIUM_PATH=/path/to/chrome \
 python tools/test-local.py --evidence /path/to/evidence
 # Same environment, focused negotiation/switching check:
 python tools/test-local.py --evidence /path/to/language-evidence --test tests/language.test.cjs
-# Screenshot, copy and heading-alignment checks:
+# Lightbox, theme and accessibility interaction checks:
 python tools/test-local.py --evidence /path/to/finalization-evidence --test tests/finalization.test.cjs
-# Structure, menu, quick-start, status and footer checks:
+# Copy-control and clipboard checks:
 python tools/test-local.py --evidence /path/to/copy-evidence --test tests/copy-polish.test.cjs
 ```
 
 The helper chooses an available loopback port, serves this repository, runs the
 real browser matrix and closes its own server in `finally`. The matrix exercises
 all maintained pages at 320, 390, 768, 1440 and 1920 pixels in both themes and
-both languages (100 cases). It
+both languages (120 cases). It
 checks navigation, required content sections, visible artwork, real loaded
 fonts, document/header overflow, text contrast, links and anchors, download
 bytes/checksums, no-JavaScript content and blocked-storage behavior. It records
