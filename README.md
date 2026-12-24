@@ -17,7 +17,7 @@ own folders. Turkish is under `tr/`.
 - `details.html` — architecture, security boundaries, API integration and deployment.
 - `development.html` — source access, licensing, building and contribution.
 - `usage.html` — first use, administration, signing jobs and troubleshooting.
-- `integrations.html` — moving an existing build signing step to the SealForge CLI, profile and CI setup, MSBuild migration and CLI troubleshooting.
+- `integrations.html` — CLI quick start, MSBuild, CI/CD, the signing API and prospective platform plugins.
 - `brand.html` — the approved identity and its current downloads.
 - `tr/` — the Turkish copies of all six pages.
 
@@ -86,6 +86,189 @@ application with fictional in-memory data in light and dark themes; see
 `assets/screenshots/README.md`. They do not demonstrate real signing or
 hardware. Website browser checks do not start the application or access a
 database, signing token or worker.
+
+## CLI integration guide
+
+These examples use SealForge CLI 1.1.0. You need a compatible SealForge server
+that reports `outputSha256` when a job is `ReadyForDownload`. In **Administration
+→ Clients**, create a dedicated API client with `submit`, `status` and `download`
+scopes and grant it a Signing Permission. Keep the returned permission UUID as
+`assignmentId` and store the API key securely.
+
+### Install and configure
+
+For the NuGet.org release, use the .NET 10 SDK and configure NuGet.org as the
+trusted source for `SealForge.Cli`. Install the tool for your user account:
+
+```powershell
+dotnet tool install --global SealForge.Cli --version 1.1.0
+```
+
+The global tool command is `sealforge`. Make sure your .NET tools directory is on
+`PATH`. For a standalone installation, use `sealforge.exe` (Windows x64) from an
+approved source. It does not require .NET.
+
+For a repository-local tool, define `$NuGetConfig` before running the example.
+Set it to the path to your approved NuGet configuration, for example
+`$NuGetConfig = "C:\path\to\approved-NuGet.config"`. Run from the repository root.
+The example creates a manifest only if none exists. It keeps any existing tools
+and restores the pinned version if `SealForge.Cli` is already registered.
+
+```powershell
+if (-not (Test-Path '.config/dotnet-tools.json') -and -not (Test-Path 'dotnet-tools.json')) {
+  dotnet new tool-manifest --output .config
+  if ($LASTEXITCODE -ne 0) { throw 'Could not create the .NET tool manifest.' }
+}
+$tools = dotnet tool list --local
+if ($LASTEXITCODE -ne 0) { throw 'Could not list local .NET tools.' }
+if ($tools | Select-String -Quiet '^\s*sealforge\.cli\s+') {
+  dotnet tool restore --configfile "$NuGetConfig"
+  if ($LASTEXITCODE -ne 0) { throw 'Could not restore local .NET tools.' }
+} else {
+  dotnet tool install SealForge.Cli --local --version 1.1.0 --configfile "$NuGetConfig"
+  if ($LASTEXITCODE -ne 0) { throw 'Could not install SealForge CLI.' }
+}
+```
+
+On Windows, run `sealforge configure` once, or use `.\sealforge.exe configure`
+or `dotnet tool run sealforge configure` for the other distributions. Enter the
+HTTPS server root without `/api/v1`, enter the API key at the hidden prompt and
+select one Signing Permission. The CLI keeps the URL and permission in
+`%LOCALAPPDATA%\SealForge\config.json` and the API key in Windows Credential
+Manager. Run `configure` again if the server or permission changes. If
+configuration or permission selection fails, stop before signing.
+If rollback also fails, verify the stored profile before retrying.
+
+Use the environment variables under [CI and Jenkins](#ci-and-jenkins) for
+non-Windows or headless builds.
+
+### Sign a file
+
+Run one command per file, after the build and before packaging. Start with a copy
+of your artifact. For the global tool:
+
+```powershell
+sealforge sign "MyApp.exe" --in-place
+```
+
+For the standalone executable:
+
+```powershell
+.\sealforge.exe sign "MyApp.exe" --in-place
+```
+
+For the local tool, run from the repository root or a directory where the .NET
+SDK can find the manifest:
+
+```powershell
+dotnet tool run sealforge sign "MyApp.exe" --in-place
+```
+
+The CLI waits for the job, verifies the downloaded file against the server's
+`outputSha256` and then replaces the input at the same path. This checks the
+output's integrity; it does not perform a separate local certificate-chain
+validation. The default timeout is 15 minutes. Use `--timeout` to change it or
+`--correlation-id` to label a submission.
+
+For `.nupkg` files, choose one of these commands. The default signs only the
+package. The other two also sign selected inner files.
+
+```powershell
+.\sealforge.exe sign "Package.nupkg" --in-place
+```
+
+```powershell
+.\sealforge.exe sign "Package.nupkg" --in-place --inner-extensions .dll,.exe
+```
+
+```powershell
+.\sealforge.exe sign "Package.nupkg" --in-place --inner-entry "lib/net10.0/A.dll" --inner-entry "tools/B.exe"
+```
+
+Use either extension or exact-entry selection. Entry paths are case-sensitive
+and use forward slashes. Server policy controls entry limits and approvals.
+
+### MSBuild
+
+Keep your existing signing target's name, order, conditions, file selection
+and packaging dependencies. Replace its signing command. In
+`Directory.Build.targets` or the project file, select the local tool or set
+`SealForgeExe` to the trusted full path of the standalone executable:
+
+```xml
+<PropertyGroup>
+  <SealForgeCommand Condition="'$(SealForgeExe)' == ''">dotnet tool run sealforge</SealForgeCommand>
+  <SealForgeCommand Condition="'$(SealForgeExe)' != ''">"$(SealForgeExe)"</SealForgeCommand>
+</PropertyGroup>
+```
+
+In the existing target:
+
+```xml
+<Exec Command='$(SealForgeCommand) sign "$(TargetPath)" --in-place'
+      WorkingDirectory="$(MSBuildProjectDirectory)" />
+```
+
+Sign each output in only one phase. Let failures stop the build before
+packaging: leave `IgnoreExitCode` and `ContinueOnError` disabled. Keep credentials
+and the credential file path out of project files and MSBuild properties.
+
+### CI and Jenkins
+
+Use a dedicated client on a trusted release agent. Set all three variables:
+
+| Variable | Value |
+|---|---|
+| `SEALFORGE_URL` | HTTPS server root without `/api/v1`, a query or a fragment |
+| `SEALFORGE_ASSIGNMENT_ID` | Non-zero signing permission UUID, not a certificate thumbprint |
+| `SEALFORGE_API_KEY_FILE` | Path to a readable, protected file containing only the single-line API key |
+
+If any variable is set, all three must be valid. The Windows profile is not
+used in that case. Keep production credentials out of pull-request builds,
+arguments, project files, manifests, logs and archives.
+
+In Jenkins, use a normal pipeline stage with a **Secret file** credential. On a
+Windows agent, install or restore the local tool with the approved NuGet
+configuration first, and place this stage after building `MyApp.exe`:
+
+```groovy
+stage('Sign release') {
+  steps {
+    withEnv([
+      'SEALFORGE_URL=https://sealforge.example.com',
+      'SEALFORGE_ASSIGNMENT_ID=00000000-0000-0000-0000-000000000001'
+    ]) {
+      withCredentials([file(credentialsId: 'sealforge-release-key',
+                            variable: 'SEALFORGE_API_KEY_FILE')]) {
+        bat 'dotnet tool run sealforge sign "MyApp.exe" --in-place'
+      }
+    }
+  }
+}
+```
+
+Replace the sample server, permission ID and credential ID with your own. If
+you use the standalone executable, call it by its trusted full path and skip
+tool restore. Package only after the signing stage succeeds.
+
+### Troubleshooting
+
+| Exit code | Meaning |
+|---|---|
+| `0` | The verified output replaced the input |
+| `2` | Usage or configuration error |
+| `3` | Authentication or signing permission error |
+| `4` | API, transport, response or ambiguous submission error |
+| `5` | The job failed, was rejected, was cancelled or expired |
+| `6` | Local file or output integrity error; see below |
+| `7` | Timeout |
+| `130` | User cancellation |
+
+If `outputSha256` is missing, the file stays unchanged. If the CLI fails to
+write the success message after replacement, it can return `6` even though the
+file has already changed. Before retrying, check the file and the printed
+`jobId`, if available. Timeout or cancellation may leave a server job running.
+Do not automatically resubmit or retry the entire signing stage.
 
 ## Identity assets
 
