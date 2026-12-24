@@ -53,7 +53,7 @@ Check current product source or documentation when changing descriptions of
 behavior, supported formats, API fields or operating instructions. Link product
 documentation to the [project repository](https://github.com/SealForgeProject/sealforge)
 and CLI documentation to the
-[CLI repository](https://github.com/semihkiroglu/sealforge-cli).
+[CLI repository](https://github.com/SealForgeProject/sealforge-cli).
 
 Homepage screenshots use compiled Rev. 12 components with fictional data in
 both themes. See [screenshot sources](assets/screenshots/README.md). Website
