@@ -58,9 +58,9 @@ and CLI documentation to the
 Homepage screenshots use compiled Rev. 12 components with fictional data in
 both themes. See [screenshot sources](assets/screenshots/README.md). Website
 browser checks do not start the application or use a database, worker or token.
-The homepage release badges are shields.io images that track the Docker Hub
-`sealforge/web` image and the NuGet `sealforge` package; both link to the
-corresponding GitHub releases.
+The homepage quick start carries a shields.io Docker Hub badge for the
+`sealforge/web` image; the integrations CLI section carries a NuGet badge for
+the `sealforge` package. Both link to the corresponding GitHub releases.
 
 ## Identity assets
 
