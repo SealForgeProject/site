@@ -36,21 +36,21 @@
 <p class="eyebrow">Entegrasyonlar</p>
 <h1>İmzalamayı derlemenize ekleyin</h1>
 <p class="lead">Sürüm dosyalarını CI/CD hattınızdan veya kendi araçlarınızdan imzalayın. Özel imzalama anahtarınız token’ınızda kalır.</p>
-<div class="actions"><a class="btn btn--primary" href="#sign">Hızlı başlangıç <span aria-hidden="true">→</span></a><a class="text-link" href="https://github.com/SealForgeProject/sealforge-cli" target="_blank" rel="noopener" hreflang="en">GitHub’da SealForge CLI ↗</a></div>
+<div class="actions"><a class="btn btn--primary" href="#sign">Hızlı başlangıç <span aria-hidden="true">→</span></a><a class="text-link" href="https://github.com/SealForgeProject/cli" target="_blank" rel="noopener" hreflang="en">GitHub’da SealForge CLI ↗</a></div>
 </div></section>
 <div class="wrap"><nav class="doc-nav" aria-label="Bu sayfada"><a href="#cli">SealForge CLI</a><a href="#msbuild">Derleme araçları ve API</a></nav></div>
 
 <section class="section section--soft" id="cli"><div class="wrap">
 <div class="section-heading" id="sign">
 <h2>SealForge CLI ile başlayın</h2>
-<p>Aracı .NET 10 SDK ile kurun. İmzalamayı bir kez yapılandırdıktan sonra imzalama komutunu paketlemeden önce çalıştırın.</p>
+<p>Aracı NuGet.org’dan .NET 10 SDK ile kurun veya tek başına çalışan bir sürüm indirin. İmzalamayı bir kez yapılandırdıktan sonra imzalama komutunu paketlemeden önce çalıştırın.</p>
 </div>
 <div class="guide-grid">
-<div id="setup"><h3>NuGet.org’dan kurun</h3><pre style="white-space: pre-wrap" tabindex="0" aria-label="SealForge CLI’ı .NET aracı olarak kurun"><code>dotnet tool install --global SealForge.Cli</code></pre></div>
+<div id="setup"><h3>NuGet.org’dan kurun</h3><pre style="white-space: pre-wrap" tabindex="0" aria-label="SealForge CLI’ı .NET aracı olarak kurun"><code>dotnet tool install --global sealforge</code></pre></div>
 <div><h3>Dosyanızı imzalayın</h3><pre style="white-space: pre-wrap" tabindex="0" aria-label="SealForge CLI ile bir dosyayı imzalayın"><code>sealforge sign "MyApp.exe" --in-place</code></pre></div>
 </div>
-<p class="small-note">NuGet.org paketi .NET aracıdır. Windows EXE tek başına çalışır ve .NET kurulumu gerektirmez.</p>
-<div class="link-list"><a href="https://github.com/SealForgeProject/sealforge-cli/releases" target="_blank" rel="noopener" hreflang="en">Windows EXE’yi indirin ↗</a><a href="https://github.com/SealForgeProject/sealforge-cli/blob/main/docs/configuration.md" target="_blank" rel="noopener" hreflang="en">İmzalamayı yapılandırın ↗</a><a id="troubleshooting" href="https://github.com/SealForgeProject/sealforge-cli/blob/main/docs/signing-flow.md#exit-codes" target="_blank" rel="noopener" hreflang="en">Çıkış kodları ↗</a></div>
+<p class="small-note">NuGet.org paketi Windows, Linux ve macOS için .NET 10 aracıdır. Tek başına çalışan sürümler .NET kurulumu gerektirmez. Windows’ta <code>configure</code> imzalama profilini saklar; Linux ve macOS <code>SEALFORGE_*</code> ortam değişkenlerini kullanır.</p>
+<div class="link-list"><a href="https://github.com/SealForgeProject/cli/releases" target="_blank" rel="noopener" hreflang="en">Tek başına çalışan sürümleri indirin ↗</a><a href="https://github.com/SealForgeProject/cli/blob/main/docs/configuration.md" target="_blank" rel="noopener" hreflang="en">İmzalamayı yapılandırın ↗</a><a id="troubleshooting" href="https://github.com/SealForgeProject/cli/blob/main/docs/signing-flow.md#exit-codes" target="_blank" rel="noopener" hreflang="en">Çıkış kodları ↗</a></div>
 </div></section>
 
 <section class="section" id="msbuild"><div class="wrap">
@@ -59,12 +59,12 @@
 <article>
 <h3>MSBuild</h3>
 <p>Paketlemeden önce mevcut imzalama hedefinizden CLI’ı çağırın.</p>
-<div class="link-list"><a href="https://github.com/SealForgeProject/sealforge-cli/blob/main/docs/msbuild.md" target="_blank" rel="noopener" hreflang="en">MSBuild örneği ↗</a></div>
+<div class="link-list"><a href="https://github.com/SealForgeProject/cli/blob/main/docs/msbuild.md" target="_blank" rel="noopener" hreflang="en">MSBuild örneği ↗</a></div>
 </article>
 <article id="ci">
 <h3>Jenkins ve CI/CD</h3>
 <p>CLI’ı sürüm hattınızda çalıştırın. Kimlik bilgilerini CI sisteminizin gizli bilgi deposundan alın.</p>
-<div class="link-list"><a href="https://github.com/SealForgeProject/sealforge-cli/blob/main/docs/jenkins.md" target="_blank" rel="noopener" hreflang="en">Jenkins örneği ↗</a></div>
+<div class="link-list"><a href="https://github.com/SealForgeProject/cli/blob/main/docs/jenkins.md" target="_blank" rel="noopener" hreflang="en">Jenkins örneği ↗</a></div>
 </article>
 <article>
 <h3>İmzalama API’si</h3>

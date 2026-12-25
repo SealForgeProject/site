@@ -36,21 +36,21 @@
 <p class="eyebrow">Integrations</p>
 <h1>Code signing for your build</h1>
 <p class="lead">Sign release files from your CI/CD pipeline or your own tools. Your private signing key stays on your token.</p>
-<div class="actions"><a class="btn btn--primary" href="#sign">Quick start <span aria-hidden="true">→</span></a><a class="text-link" href="https://github.com/SealForgeProject/sealforge-cli" target="_blank" rel="noopener">SealForge CLI on GitHub ↗</a></div>
+<div class="actions"><a class="btn btn--primary" href="#sign">Quick start <span aria-hidden="true">→</span></a><a class="text-link" href="https://github.com/SealForgeProject/cli" target="_blank" rel="noopener">SealForge CLI on GitHub ↗</a></div>
 </div></section>
 <div class="wrap"><nav class="doc-nav" aria-label="On this page"><a href="#cli">SealForge CLI</a><a href="#msbuild">Build tools and API</a></nav></div>
 
 <section class="section section--soft" id="cli"><div class="wrap">
 <div class="section-heading" id="sign">
 <h2>Get started with the SealForge CLI</h2>
-<p>Use the .NET 10 SDK to install the tool. After configuring signing once, run the signing command before packaging.</p>
+<p>Use the .NET 10 SDK to install the tool from NuGet.org, or download a standalone build. After configuring signing once, run the signing command before packaging.</p>
 </div>
 <div class="guide-grid">
-<div id="setup"><h3>Install from NuGet.org</h3><pre style="white-space: pre-wrap" tabindex="0" aria-label="Install the SealForge CLI as a .NET tool"><code>dotnet tool install --global SealForge.Cli</code></pre></div>
+<div id="setup"><h3>Install from NuGet.org</h3><pre style="white-space: pre-wrap" tabindex="0" aria-label="Install the SealForge CLI as a .NET tool"><code>dotnet tool install --global sealforge</code></pre></div>
 <div><h3>Sign a file</h3><pre style="white-space: pre-wrap" tabindex="0" aria-label="Sign a file with the SealForge CLI"><code>sealforge sign "MyApp.exe" --in-place</code></pre></div>
 </div>
-<p class="small-note">The NuGet.org package is the .NET tool. The standalone Windows executable requires no .NET installation.</p>
-<div class="link-list"><a href="https://github.com/SealForgeProject/sealforge-cli/releases" target="_blank" rel="noopener">Download Windows EXE ↗</a><a href="https://github.com/SealForgeProject/sealforge-cli/blob/main/docs/configuration.md" target="_blank" rel="noopener">Configure signing ↗</a><a id="troubleshooting" href="https://github.com/SealForgeProject/sealforge-cli/blob/main/docs/signing-flow.md#exit-codes" target="_blank" rel="noopener">Exit codes ↗</a></div>
+<p class="small-note">The NuGet.org package is the .NET 10 tool for Windows, Linux and macOS. Standalone builds need no .NET installation. On Windows, <code>configure</code> stores the signing profile; Linux and macOS use the <code>SEALFORGE_*</code> environment variables.</p>
+<div class="link-list"><a href="https://github.com/SealForgeProject/cli/releases" target="_blank" rel="noopener">Download standalone builds ↗</a><a href="https://github.com/SealForgeProject/cli/blob/main/docs/configuration.md" target="_blank" rel="noopener">Configure signing ↗</a><a id="troubleshooting" href="https://github.com/SealForgeProject/cli/blob/main/docs/signing-flow.md#exit-codes" target="_blank" rel="noopener">Exit codes ↗</a></div>
 </div></section>
 
 <section class="section" id="msbuild"><div class="wrap">
@@ -59,12 +59,12 @@
 <article>
 <h3>MSBuild</h3>
 <p>Call the CLI from your existing signing target before packaging.</p>
-<div class="link-list"><a href="https://github.com/SealForgeProject/sealforge-cli/blob/main/docs/msbuild.md" target="_blank" rel="noopener">MSBuild example ↗</a></div>
+<div class="link-list"><a href="https://github.com/SealForgeProject/cli/blob/main/docs/msbuild.md" target="_blank" rel="noopener">MSBuild example ↗</a></div>
 </article>
 <article id="ci">
 <h3>Jenkins and CI/CD</h3>
 <p>Run the CLI in your release pipeline with credentials from your CI secret store.</p>
-<div class="link-list"><a href="https://github.com/SealForgeProject/sealforge-cli/blob/main/docs/jenkins.md" target="_blank" rel="noopener">Jenkins example ↗</a></div>
+<div class="link-list"><a href="https://github.com/SealForgeProject/cli/blob/main/docs/jenkins.md" target="_blank" rel="noopener">Jenkins example ↗</a></div>
 </article>
 <article>
 <h3>Signing API</h3>
