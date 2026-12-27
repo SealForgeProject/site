@@ -10,6 +10,11 @@ The screenshots show the current SealForge Rev. 12 application components from
 - `realms-dark.webp`, `realms-light.webp`
 - `permissions-dark.webp`, `permissions-light.webp`
 
+Each site language uses the set for its interface language: the default
+English set lives in this directory, and localized sets live in language
+subdirectories (`<lang>/…`, for example `tr/`). Localized sets are rendered
+from the matching application UI resources in both themes.
+
 They were rendered with bUnit from the compiled application components and
 static fixture data, using the application's own layout, styles and fonts.
 

@@ -56,7 +56,10 @@ and CLI documentation to the
 [CLI repository](https://github.com/SealForgeProject/cli).
 
 Homepage screenshots use compiled Rev. 12 components with fictional data in
-both themes. See [screenshot sources](assets/screenshots/README.md). Website
+both themes. Each site language references the screenshot set for its
+interface language: the default set lives in `assets/screenshots/`, localized
+sets in `assets/screenshots/<lang>/`. See
+[screenshot sources](assets/screenshots/README.md). Website
 browser checks do not start the application or use a database, worker or token.
 The homepage quick start carries a shields.io Docker Hub badge for the
 `sealforge/web` image; the integrations CLI section carries a NuGet badge for
