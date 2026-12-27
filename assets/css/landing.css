@@ -30,3 +30,5 @@ html[data-theme="light"] .status-table .status-ready .status-heading th{color:#2
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
 .page-head--split{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:56px 0 64px;background:linear-gradient(135deg,var(--bg) 0%,color-mix(in srgb,var(--soft) 45%,var(--bg)) 100%)}.page-head--split .hero-copy{max-width:none}@media(max-width:900px){.page-head--split{padding:44px 0 38px}.page-head--split .hero-shot{display:none}}
+
+html body .hero-shot.hero-shot--art img{border:0;border-radius:0;box-shadow:none;background:none}
