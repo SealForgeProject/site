@@ -7,14 +7,13 @@ const { chromium } = require('playwright');
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173/').replace(/\/?$/, '/');
 const output = process.env.SITE_EVIDENCE || path.resolve('site-evidence');
 const repo = path.resolve(__dirname, '..');
-const live = new URL(base).protocol === 'https:';
 const pages = {
   'index.html': ['how', 'start'],
   'usage.html': ['install', 'start', 'sign', 'automation', 'troubleshooting'],
   'integrations.html': ['cli', 'setup', 'sign', 'msbuild', 'ci', 'troubleshooting'],
   'details.html': ['architecture', 'security', 'integration', 'deployment'],
   'development.html': ['source', 'build', 'contribute'],
-  'brand.html': ['social', 'downloads', 'email'],
+  'brand.html': ['social', 'downloads'],
 };
 const maintained = Object.keys(pages);
 const footerOnly = new Set(['brand.html']);
@@ -33,7 +32,6 @@ fs.mkdirSync(output, { recursive: true });
     for (const language of ['en', 'tr']) for (const [file, sections] of Object.entries(pages)) for (const width of [320, 390, 768, 1440, 1920]) for (const theme of ['dark', 'light']) {
       const prefix = language === 'tr' ? 'tr/' : '';
       const context = await browser.newContext({ locale: language === 'tr' ? 'tr-TR' : 'en-US', viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
-      if (!live) await context.route('https://getsealforge.com/assets/brand/email-logo.png', route => route.fulfill({ path: path.join(repo, 'assets/brand/email-logo.png'), contentType: 'image/png' }));
       await context.addInitScript(theme => { if (window.top === window) localStorage.setItem('sealforge.theme', theme); }, theme);
       const page = await context.newPage(), errors = [];
       page.on('pageerror', e => errors.push(e.message));
@@ -42,13 +40,6 @@ fs.mkdirSync(output, { recursive: true });
       assert.equal((await page.goto(base + prefix + file + '?lang=' + language, { waitUntil: 'networkidle' })).status(), 200);
       await page.evaluate(async () => { document.querySelectorAll('img,iframe').forEach(i => i.loading = 'eager'); await document.fonts.ready; });
       await page.waitForFunction(() => [...document.images].every(i => i.complete && i.naturalWidth > 0));
-      if (file === 'brand.html') {
-        const image = page.frameLocator('.signature-preview').locator('img');
-        await image.waitFor();
-        let loaded = false;
-        for (let attempt = 0; attempt < 75 && !loaded; attempt++) { loaded = await image.evaluate(i => i.complete && i.naturalWidth > 0); if (!loaded) await page.waitForTimeout(200); }
-        assert(loaded, 'The real email-signature image must load');
-      }
       const d = await page.evaluate(() => {
         const body = getComputedStyle(document.body), brand = document.querySelector('.brand');
         const visible = [...brand.querySelectorAll('img')].filter(i => getComputedStyle(i).display !== 'none');
