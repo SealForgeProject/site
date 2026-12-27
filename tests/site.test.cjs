@@ -17,8 +17,7 @@ const pages = {
   'brand.html': ['social', 'downloads'],
 };
 const maintained = Object.keys(pages);
-const footerOnly = new Set(['brand.html']);
-const navigation = maintained.filter(file => !footerOnly.has(file));
+const navigation = maintained;
 const report = { base, screenshots: false, cases: [] };
 const rgb = value => value.match(/[\d.]+/g).slice(0, 3).map(Number);
 const lum = values => values.map(v => v / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
@@ -67,7 +66,7 @@ fs.mkdirSync(output, { recursive: true });
         };
       });
       assert.deepEqual(d.nav, navigation, `${file}: primary navigation destinations and order`);
-      assert.deepEqual(d.active, footerOnly.has(file) ? [] : [file], `${file}: active primary destination`);
+      assert.deepEqual(d.active, [file], `${file}: active primary destination`);
       assert(d.activeTargetsCurrent, `${file}: active navigation link targets the current page`);
       assert.equal(d.theme, theme); assert.equal(d.lang, language); assert.equal(d.h1, 1);
       assert.equal(d.overflow, 0, `${file}/${width}/${theme}`); assert(d.headerOverflow <= 1, `${file}: header must fit`);
