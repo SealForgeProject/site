@@ -4,6 +4,7 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173/').replace(/\/?$/, '/');
 const repo = path.resolve(__dirname, '..');
+const live = new URL(base).protocol === 'https:';
 const pages = fs.readdirSync(repo).filter(file => file.endsWith('.html')).sort();
 
 (async () => {
@@ -13,6 +14,7 @@ const pages = fs.readdirSync(repo).filter(file => file.endsWith('.html')).sort()
     for (const language of ['en', 'tr']) {
       const prefix = language === 'tr' ? 'tr/' : '';
       const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+      if (!live) await context.route('https://img.shields.io/**', route => route.fulfill({ path: path.join(repo, 'assets/brand/email-logo.png'), contentType: 'image/png' }));
       for (const file of pages) {
         const page = await context.newPage();
         await page.goto(`${base}${prefix}${file}?lang=${language}`, { waitUntil: 'networkidle' });

@@ -7,6 +7,7 @@ const { chromium } = require('playwright');
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173/').replace(/\/?$/, '/');
 const output = process.env.SITE_EVIDENCE || path.resolve('site-evidence');
 const repo = path.resolve(__dirname, '..');
+const live = new URL(base).protocol === 'https:';
 const pages = {
   'index.html': ['how', 'start'],
   'usage.html': ['install', 'start', 'sign', 'automation', 'troubleshooting'],
@@ -32,6 +33,7 @@ fs.mkdirSync(output, { recursive: true });
     for (const language of ['en', 'tr']) for (const [file, sections] of Object.entries(pages)) for (const width of [320, 390, 768, 1440, 1920]) for (const theme of ['dark', 'light']) {
       const prefix = language === 'tr' ? 'tr/' : '';
       const context = await browser.newContext({ locale: language === 'tr' ? 'tr-TR' : 'en-US', viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
+      if (!live) await context.route('https://img.shields.io/**', route => route.fulfill({ path: path.join(repo, 'assets/brand/email-logo.png'), contentType: 'image/png' }));
       await context.addInitScript(theme => { if (window.top === window) localStorage.setItem('sealforge.theme', theme); }, theme);
       const page = await context.newPage(), errors = [];
       page.on('pageerror', e => errors.push(e.message));
@@ -95,11 +97,14 @@ fs.mkdirSync(output, { recursive: true });
       report.cases.push({ file, language, width, theme, overflow: 0, minimumContrast: Math.min(...ratios), errors });
       await context.close();
     }
-    const context = await browser.newContext(), page = await context.newPage();
+    const context = await browser.newContext();
+    if (!live) await context.route('https://img.shields.io/**', route => route.fulfill({ path: path.join(repo, 'assets/brand/email-logo.png'), contentType: 'image/png' }));
+    const page = await context.newPage();
     await page.goto(base + 'index.html'); await page.locator('#theme-toggle').click();
     for (const file of maintained) { await page.goto(base + file); assert.equal(await page.getAttribute('html', 'data-theme'), 'light'); }
     await page.reload(); assert.equal(await page.getAttribute('html', 'data-theme'), 'light'); await context.close();
     const nojs = await browser.newContext({ javaScriptEnabled: false });
+    if (!live) await nojs.route('https://img.shields.io/**', route => route.fulfill({ path: path.join(repo, 'assets/brand/email-logo.png'), contentType: 'image/png' }));
     for (const prefix of ['', 'tr/']) for (const file of maintained) {
       const p = await nojs.newPage(); assert.equal((await p.goto(base + prefix + file)).status(), 200);
       assert((await p.locator('h1').innerText()).trim()); assert.equal(await p.locator('.nav a').count(), navigation.length);
@@ -109,8 +114,10 @@ fs.mkdirSync(output, { recursive: true });
     assert.equal(await mobile.locator('.nav').isVisible(), false); await mobile.locator('.nav-toggle-label').click(); assert.equal(await mobile.locator('.nav').isVisible(), true); await mobile.close();
     await nojs.close();
     const blocked = await browser.newContext(); await blocked.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } }));
+    if (!live) await blocked.route('https://img.shields.io/**', route => route.fulfill({ path: path.join(repo, 'assets/brand/email-logo.png'), contentType: 'image/png' }));
     const p = await blocked.newPage(); await p.goto(base + 'index.html'); await p.locator('#theme-toggle').click(); assert.equal(await p.getAttribute('html', 'data-theme'), 'light'); await blocked.close();
     const links = new Set(), probe = await browser.newPage();
+    if (!live) await probe.route('https://img.shields.io/**', route => route.fulfill({ path: path.join(repo, 'assets/brand/email-logo.png'), contentType: 'image/png' }));
     for (const prefix of ['', 'tr/']) for (const file of maintained) {
       await probe.goto(base + prefix + file + '?lang=' + (prefix ? 'tr' : 'en'));
       for (const href of await probe.locator('a[href]').evaluateAll(a => a.map(x => x.href))) {

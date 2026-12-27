@@ -1,7 +1,10 @@
 // Exercise language negotiation and real navigation, not a second preference implementation.
 const assert = require('node:assert/strict');
+const path = require('node:path');
 const { chromium } = require('playwright');
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173/').replace(/\/?$/, '/');
+const repo = path.resolve(__dirname, '..');
+const live = new URL(base).protocol === 'https:';
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   try {
@@ -34,6 +37,7 @@ const base = (process.env.SITE_URL || 'http://127.0.0.1:4173/').replace(/\/?$/, 
       await context.close();
     }
     const nojs = await browser.newContext({ javaScriptEnabled: false });
+    if (!live) await nojs.route('https://img.shields.io/**', route => route.fulfill({ path: path.join(repo, 'assets/brand/email-logo.png'), contentType: 'image/png' }));
     const page = await nojs.newPage();
     await page.goto(base + 'tr/index.html');
     assert.equal(await page.getAttribute('html', 'lang'), 'tr');
