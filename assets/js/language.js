@@ -24,15 +24,19 @@
     return;
   }
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.language-switch a[lang]').forEach(link => {
-      const target = destination(link.lang);
-      target.search = location.search;
-      target.searchParams.set('lang', link.lang);
-      target.hash = location.hash;
-      link.href = target.href;
-      if (link.lang === root.lang) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
+    const updateLanguageLinks = () => {
+      document.querySelectorAll('.language-switch a[lang]').forEach(link => {
+        const target = destination(link.lang);
+        target.search = location.search;
+        target.searchParams.set('lang', link.lang);
+        target.hash = location.hash;
+        link.href = target.href;
+        if (link.lang === root.lang) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    updateLanguageLinks();
+    window.addEventListener('hashchange', updateLanguageLinks);
     // Keep a manual choice across page navigation even when storage is blocked.
     document.querySelectorAll('a[href]').forEach(link => {
       const original = link.getAttribute('href');
