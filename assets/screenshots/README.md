@@ -1,7 +1,8 @@
 # Application screenshots
 
 The screenshots show the current SealForge Rev. 12 application components from
-`main` commit `18cc2fdb` (16 December 2026), in dark and light themes:
+SealForge 1.1.2 (`main` commit `0be3a333`, 30 December 2026), in dark and light
+themes:
 
 - `dashboard-dark.webp`, `dashboard-light.webp`
 - `jobs-dark.webp`, `jobs-light.webp`
